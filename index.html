@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Girl 💜</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #240046 0%, #0c001a 100%);
+            color: #e0aaff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(224, 170, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 320px;
+            z-index: 10;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .heart-icon {
+            font-size: 40px;
+            color: #9d4edd;
+            text-shadow: 0 0 15px #9d4edd;
+            margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #7b2cbf;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(123, 44, 191, 0.5);
+            margin-top: 15px;
+        }
+
+        .btn:hover { background: #9d4edd; transform: scale(1.05); }
+
+        /* Progress Bar */
+        #meter-box { display: none; }
+        .progress-bg {
+            background: #3c096c;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #c77dff, #e0aaff);
+            width: 0%;
+            height: 100%;
+            transition: 0.1s;
+        }
+
+        /* Message Pages - Hidden by default */
+        .msg-page { display: none; animation: fadeIn 1s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -10px;
+            color: rgba(157, 78, 221, 0.4);
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+
+    <div class="card">
+        <div id="page-start">
+            <div class="heart-icon">💜</div>
+            <h1>Hey my Girl Sandiya!</h1>
+            <p>I made something for you...</p>
+            <button class="btn" onclick="startLogic()">Open Heart</button>
+        </div>
+
+        <div id="meter-box">
+            <p id="status">Measuring your cuteness...</p>
+            <div class="progress-bg">
+                <div class="progress-fill" id="bar"></div>
+            </div>
+            <p id="percent">0%</p>
+        </div>
+
+        <div id="msg1" class="msg-page">
+            <div class="heart-icon">💖</div>
+            <p>Hello Babe I Love You more than anything and I will never leave you even the worst conditions were come to our life
+</p>
+            <button class="btn" onclick="nextPage(1, 2)">Next 💜</button>
+        </div>
+
+        <div id="msg2" class="msg-page">
+            <div class="heart-icon">💗</div>
+            <p>Chellamey naa unoda kaiya ipovun vida maten apadiyey tight ah pudichitu irupan unoda kadasi kalam vairakun naa unna matun than love panuuvan
+</p>
+            <button class="btn" onclick="nextPage(2, 3)">Next 💜</button>
+        </div>
+
+        <div id="msg3" class="msg-page">
+            <div class="heart-icon">💓</div>
+            <p>Fuck the Valentine I will love you for each seconds each minutes each hours each days each months each years each life.</p>
+            <button class="btn" onclick="nextPage(3, 4)">Last One 💜</button>
+        </div>
+
+        <div id="msg4" class="msg-page">
+            <div class="heart-icon">💝</div>
+            <h2>I Love You!</h2>
+            <p>Intha valentine nama onna illai nalun nee enoda irukrai ellan naalun special than ellan naalun valentine than. Enoda mudalun nee mudivun nee matun than
+✨</p>
+            <p><i>Always Yours.</i></p>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.innerHTML = "💜";
+            heart.className = "floating-heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+        }
+
+        function startLogic() {
+            document.getElementById('mySong').play();
+            document.getElementById('page-start').style.display = 'none';
+            document.getElementById('meter-box').style.display = 'block';
+
+            let width = 0;
+            let bar = document.getElementById('bar');
+            let pText = document.getElementById('percent');
+            
+            let timer = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(timer);
+                    document.getElementById('meter-box').style.display = 'none';
+                    document.getElementById('msg1').style.display = 'block';
+                } else {
+                    width++;
+                    bar.style.width = width + '%';
+                    pText.innerText = width + '%';
+                }
+            }, 50);
+        }
+
+        function nextPage(current, next) {
+            document.getElementById('msg' + current).style.display = 'none';
+            document.getElementById('msg' + next).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
